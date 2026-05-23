@@ -1,0 +1,22 @@
+[project]
+name = "monthly-finance-tracker"
+version = "1.0.0"
+description = "A personal monthly finance tracker application"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "unit: Unit tests for individual components",
+    "property: Property-based tests using hypothesis",
+    "integration: Integration tests with database",
+]
+addopts = "--strict-markers"
+
+[tool.coverage.run]
+source = ["src"]
+omit = ["src/ui/*"]
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true
